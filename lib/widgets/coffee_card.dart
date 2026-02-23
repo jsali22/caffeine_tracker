@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:caffeine_tracker/models/caffeine_drink.dart';
 
 class CoffeeCard extends StatelessWidget {
-  final String name;
-  final IconData icon;
-  final String timestamp;
+  final CaffeineDrink drink;
 
   const CoffeeCard({
     super.key,
-    required this.name,
-    required this.icon,
-    required this.timestamp,
+    required this.drink,
   });
 
   @override
@@ -18,12 +15,12 @@ class CoffeeCard extends StatelessWidget {
       elevation: 2.0,
       margin: const EdgeInsets.symmetric(vertical: 8.0),
       child: ListTile(
-        leading: Icon(icon, size: 40, color: Colors.brown),
+        leading: Icon(drink.icon, size: 40, color: Colors.brown),
         title: Text(
-          name,
+          drink.name,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
-        subtitle: Text('Consumed at $timestamp'),
+        subtitle: Text('Consumed at ${drink.timestamp}'),
         trailing: const Icon(Icons.chevron_right),
       ),
     );
